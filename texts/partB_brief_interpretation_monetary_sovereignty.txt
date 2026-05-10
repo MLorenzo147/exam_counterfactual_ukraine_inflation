@@ -1,0 +1,26 @@
+Part B - Brief Comparative Interpretation (Main + Robustness)
+
+Figures considered
+- Main structural specification: outputs_counterfactual/partB_actual_vs_counterfactual_inflation_svar_demand_swap_extended.png
+- Robustness 1 (factor): outputs_counterfactual/partB_actual_vs_counterfactual_inflation_baseline.png
+- Robustness 2 (factor + policy spread): outputs_counterfactual/partB_actual_vs_counterfactual_inflation_policy_spread.png
+
+Main reading
+- The SVAR-extended figure is the reference result because identification is structural (policy-demand shock replacement) and includes explicit GDP/IP/FX controls.
+- Diagnostics: RMSE = 8.132 pp, correlation = 0.755, mean gap (actual - counterfactual) = -2.532 pp before 2016 and +2.733 pp from 2016 onward.
+- The sign change implies a mixed pre/post pattern in the structural specification; the credibility-gap narrative is therefore not mechanically one-directional in SVAR-extended mode.
+
+Robustness reading
+- Baseline factor model: lambda = 5.1803, cap active in 17 months, mean gap = 5.172 pp before 2016 and 0.694 pp after 2016.
+- Factor model with policy spread: lambda = 4.3967, beta = 0.3003, cap active in 17 months, mean gap = 6.521 pp before 2016 and 1.777 pp after 2016.
+- Both factor robustness checks preserve the expected directional credibility pattern (larger positive gaps before 2016 than after 2016), but remain sensitive to calibration and cap assumptions.
+
+Crisis interpretation (2008-2009, 2014-2015, 2022)
+- Divergence is largest in stress episodes in every specification.
+- In 2008-2009 and 2014-2015, exchange-rate adjustment and domestic asymmetric shocks generate strong deviations from euro-area inflation dynamics.
+- In 2022, SVAR-extended keeps war/energy-related supply shocks by construction, while factor models require explicit capping to avoid implausible peaks.
+
+Conclusion
+- The SVAR-extended specification is the main Part B result.
+- The two factor models are robustness checks that support the same broad message with stronger calibration dependence.
+- Monetary-sovereignty interpretation remains OCA-consistent: replacing the monetary-policy-demand channel does not remove heterogeneous supply shocks.

@@ -1,0 +1,34 @@
+Interpretation Part B - SVAR Core Specification
+
+Method summary:
+- Core model: two bivariate SVAR blocks with recursive identification (Cholesky).
+- UA block variables: [NBU policy rate, UA inflation].
+- EA block variables: [ECB policy rate, EA common inflation factor].
+- Structural policy-demand shock replacement: UA policy shock is replaced each month by the ECB policy shock (optionally scaled).
+- No ad hoc floor/cap bounds are used in the SVAR core mode.
+
+Identification and estimation diagnostics:
+- UA VAR lag (BIC): 2
+- EA VAR lag (BIC): 2
+- Shock scaling rule: ua-std-ratio
+- Shock scaling value: 1.0000
+- Replaced shock months: 250
+- Counterfactual replacement window: 2005-03-01 to 2025-12-01
+- Std structural policy shock (UA): 0.9919
+- Std structural policy shock (EA): 0.9919
+- Controls enabled: 0
+- Controls used: none
+- SVAR usable rows after controls merge: 252
+
+Fit and gap diagnostics:
+- RMSE(actual, counterfactual): 6.812 pp
+- Correlation(actual, counterfactual): 0.806
+- Mean gap (actual - counterfactual), pre-2016: 0.413 pp
+- Std gap, pre-2016: 5.972 pp
+- Mean gap (actual - counterfactual), post-2016: 0.013 pp
+- Std gap, post-2016: 7.668 pp
+
+Interpretation:
+- This SVAR-based counterfactual attributes part of UA inflation dynamics to structural domestic policy-demand shocks and replaces them with ECB-origin shocks under euro-membership logic.
+- Compared with the factor specification, this setup directly uses a structural time-series toolkit (SVAR) as the core identification strategy.
+- Remaining limitations are standard for recursive SVARs: ordering assumptions and potential parameter instability in crisis periods.

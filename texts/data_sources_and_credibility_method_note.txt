@@ -1,0 +1,177 @@
+Data Pipeline, Sources, and Method Note
+
+Scope of this note
+This document explains:
+1) the transformation between data_ecb_hicp_panel and data_ukraine_cpi_raw,
+2) the data inventory (Real GDP, exchange rates UAH/USD and UAH/EUR, policy rates NBU and ECB),
+3) the institutional sources used (EUROSTAT, ECB, NBU, IMF, WORLD BANK),
+4) the rationale for using the credibility-import approach (Giavazzi and Pagano, 1988; Barro and Gordon, 1983).
+
+------------------------------------------------------------
+1) Inflation-data transformation (ECB HICP panel and Ukraine CPI raw)
+------------------------------------------------------------
+
+Input files used in the pipeline:
+- csv/data_ecb_hicp_panel.csv
+- csv/data_ukraine_cpi_raw.csv
+
+Processing logic implemented in code/harmonize_inflation_data.py:
+1. Parse monthly time index and coerce numeric values.
+2. Keep a clean month-start date index (MS frequency).
+3. Convert Ukraine CPI from "previous month = 100" into y/y inflation:
+   - monthly factor = index / 100
+   - yoy factor at month t = product of monthly factors over last 12 months
+   - yoy inflation = (yoy factor - 1) * 100
+4. Join Ukraine y/y inflation with the ECB HICP panel by month.
+5. Export three outputs:
+   - csv/data_ukraine_inflation_yoy.csv
+   - csv/data_inflation_panel_harmonized.csv
+   - csv/data_inflation_panel_harmonized_common_sample.csv
+
+Purpose of this step:
+- Put all inflation variables in the same monthly and y/y metric space.
+- Build a clean panel for the Part B counterfactual exercise.
+
+------------------------------------------------------------
+2) Data inventory and institutional sources
+------------------------------------------------------------
+
+Source links
+- EUROSTAT:
+  - https://ec.europa.eu/eurostat/databrowser/view/sts_inpr_m/default/table?lang=en
+- ECB:
+  - https://data.ecb.europa.eu/key-figures/ecb-interest-rates-and-exchange-rates/key-ecb-interest-rates
+  
+- NBU:
+  - https://bank.gov.ua/en/markets/interest-rates
+  
+- IMF:
+  - https://www.imf.org/en/Countries/UKR
+  - https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA:PI(2.0.0)
+- WORLD BANK:
+  - https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=UA
+
+A) Inflation panel
+- File: csv/data_ecb_hicp_panel.csv
+- Institutional source: ECB / Euro area HICP extraction.
+- Use: Euro area common inflation factor in the Part B model.
+
+B) Ukraine CPI raw
+- File: csv/data_ukraine_cpi_raw.csv
+- Institutional source: State Statistics Service of Ukraine (SSSU) SDMX feed.
+  The header shows dataflow SSSU:DF_PRICE_CHANGE_CONSUMER_GOODS_SERVICE.
+- Use: transformed into Ukraine y/y inflation.
+
+C) ECB policy rates
+- File: csv/external_data/ECB interest rate.csv
+- Institutional source: ECB Data Portal (FM dataset).
+- Main series used:
+  - FM.D.U2.EUR.4F.KR.MRR_RT.LEV (main refinancing rate)
+  - Deposit and marginal lending rates are also available in the file.
+- Use: euro-area monetary anchor in the policy spread.
+
+D) NBU policy rates
+- File: csv/external_data/NBU monetary operations with banks_ interest rates.csv
+- Institutional source: National Bank of Ukraine (NBU) official time series.
+- Main variable used: Key policy rate, % P. A.
+- Use: domestic monetary stance in the NBU-ECB spread.
+
+E) Exchange rates UAH/USD and UAH/EUR
+- Files:
+  - csv/external_data/uah_usd.csv
+  - csv/external_data/uah_eur.csv
+- Institutional source: NBU official hryvnia exchange rates (daily official rates in file headers).
+- Use: explicit structural controls in SVAR-extended identification, and regime interpretation.
+
+F) Real GDP
+- File: csv/external_data/GDP Growth Ukraine.csv
+- Institutional source: World Bank indicator export.
+- Indicator in file: NY.GDP.MKTP.KD.ZG (GDP growth, annual %).
+- Use: central structural identification variable in the SVAR-extended specification; helps isolate real-side supply disturbances from monetary-policy-demand shocks.
+
+G) Eurostat and IMF real-activity indicators
+- Files:
+  - csv/external_data/Production in industry UE.csv
+  - csv/external_data/Production in industry Ukraine.csv
+- Institutional sources:
+  - EU industrial production: EUROSTAT dataflow STS_INPR_M.
+  - Ukraine industrial production: IMF Data Explorer, dataset IMF.STA:PI(2.0.0).
+- Use: central high-frequency real-activity variables for SVAR-extended structural identification, used to separate asymmetric supply shocks from policy-demand shocks.
+
+
+------------------------------------------------------------
+3) Part B method: credibility import approach
+------------------------------------------------------------
+
+Theoretical motivation:
+- Barro and Gordon (1983): discretionary policy can generate inflation bias when credibility is weak.
+- Giavazzi and Pagano (1988): commitment devices and external anchors can import credibility and reduce inflation bias/volatility.
+- Bayoumi and Eichengreen (1993): OCA-consistent identification requires distinguishing symmetric demand dynamics from asymmetric real-side supply disturbances; GDP/IP controls are therefore structural inputs, not optional context variables.
+
+Why this method is used here:
+- Ukraine experienced repeated credibility and regime shifts (peg, float, wartime peg, managed flexibility).
+- A euro-membership counterfactual is naturally linked to commitment/credibility import via a stronger external nominal anchor.
+- In the SVAR-extended design, real-activity controls (GDP and industrial production, with FX controls) are explicitly included to preserve asymmetric supply-shock content while replacing only the policy-demand component.
+
+Operational implementation in code/part_b_counterfactual_figure.py:
+1. Build a monthly macro-financial panel including:
+  - Ukraine inflation and NBU policy rate,
+  - EA common inflation factor and ECB policy rate,
+  - real-activity and macro controls (GDP growth, IP EU y/y, IP UA y/y, FX UAH/USD y/y, FX UAH/EUR y/y).
+2. Estimate the structural system in two monetary blocks with recursive identification:
+  - UA monetary block: [NBU policy rate, UA inflation],
+  - EA monetary block: [ECB policy rate, EA common inflation factor].
+  The blocks are estimated on control-adjusted series so that macro controls enter the identification explicitly.
+3. Structural identification (Cholesky spirit, policy rate ordered first):
+  - recover structural innovations in each block,
+  - isolate policy-demand shocks separately from remaining innovations.
+4. Counterfactual shock swap (policy channel only):
+  - replace the UA structural monetary-policy shock with the ECB structural monetary-policy shock (optionally scaled),
+  - keep all other UA structural innovations unchanged, including idiosyncratic supply-side disturbances.
+5. Reconstruct the counterfactual inflation path:
+  - propagate swapped shocks through the estimated SVAR dynamics,
+  - map back to the inflation space to obtain the counterfactual series pi_cf,t.
+
+Model form:
+
+Control adjustment stage:
+y_t = [i_UA,t, pi_UA,t, i_EA,t, pi_EA,t]'
+y_t = B C_t + u_t
+where C_t contains GDP/IP/FX controls and u_t are control-adjusted series.
+
+Block VAR representation (estimated on u_t, by block):
+u_t = A_1 u_{t-1} + ... + A_p u_{t-p} + e_t
+e_t = S eps_t
+with recursive (Cholesky-style) identification for eps_t.
+
+Counterfactual policy shock replacement:
+eps_policy,UA,t^cf = s * eps_policy,EA,t
+eps_j,UA,t^cf = eps_j,UA,t for all non-policy shocks j.
+
+Counterfactual inflation reconstruction:
+pi_cf,t is obtained by simulating the UA block with eps_t^cf and keeping non-policy structural shocks unchanged.
+
+Main vs robustness distinction:
+- Main identification in this note is the SVAR-extended shock-swap design above.
+- Reduced-form factor models (lambda-based baseline and policy-spread variant) are retained only as auxiliary robustness checks in separate outputs.
+
+Output naming for the SVAR-extended main specification:
+  - outputs_counterfactual/counterfactual_inflation_series_svar_demand_swap_extended.csv
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_svar_demand_swap_extended.png
+  - outputs_counterfactual/partB_diagnostics_svar_demand_swap_extended.txt
+
+Output naming for auxiliary reduced-form robustness checks:
+  - outputs_counterfactual/counterfactual_inflation_series_baseline.csv
+  - outputs_counterfactual/counterfactual_inflation_series_policy_spread.csv
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_baseline.png
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_policy_spread.png
+
+Counterfactual assumption:
+- The euro-membership counterfactual is implemented as a policy-regime substitution, not as a full structural convergence assumption.
+- The monetary-policy-demand component is replaced by the EA counterpart.
+- Ukraine-specific non-policy shocks, especially asymmetric supply shocks (war, energy, domestic real disruptions), are preserved by construction.
+- This design is OCA-consistent: credibility import can change demand-side monetary transmission, but it cannot erase heterogeneous real shocks.
+
+Interpretation:
+- The actual-counterfactual gap is interpreted as a policy-regime credibility channel under preserved supply asymmetries.
+- This is a disciplined structural counterfactual on the monetary-policy channel, not a claim that euro adoption removes all inflation volatility drivers.

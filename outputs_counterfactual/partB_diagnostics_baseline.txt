@@ -1,0 +1,33 @@
+Interpretation Part B - Counterfactual Ukraine in the Euro Area
+
+Method summary:
+- Counterfactual uses baseline Ciccarelli-Mojon form: pi_cf(t) = lambda_hat * F_EA(t), with policy spread set to zero under euro membership.
+- lambda_hat is estimated only on a calm calibration window: 2002-01-01 to 2007-12-01.
+- Estimation mode: baseline through-origin OLS without direct policy-rate regressor.
+- Lower plausibility bound: when F_EA(t) > 0, counterfactual is not allowed below F_EA(t).
+- Upper plausibility bound: when F_EA(t) > 5.00%, counterfactual is capped at 3.00 x F_EA(t).
+
+Main diagnostics:
+- lambda_hat (OLS through origin): 5.1803
+- beta_hat on policy-rate spread (NBU-ECB): n/a (baseline mode)
+- Calibration observations: 36
+- Raw counterfactual minimum: -3.485%
+- Raw counterfactual maximum: 55.570%
+- Final counterfactual minimum after floor: -3.485%
+- Final counterfactual maximum after cap: 32.182%
+- Floor applied months: 0 (0.0% of sample)
+- High-EA months (F_EA > 5.00%): 17 (6.7% of sample)
+- Upper cap applied months: 17 (6.7% of sample)
+- Mean gap (actual - counterfactual), pre-2016: 5.172 pp
+- Std gap, pre-2016: 16.141 pp
+- Mean gap (actual - counterfactual), post-2016: 0.694 pp
+- Std gap, post-2016: 7.746 pp
+
+Interpretation:
+- The credibility sanity check supports the expected pattern: the average actual-counterfactual gap is larger before 2016 than after 2016.
+- lambda_hat = 5.18 should not be interpreted as a causal multiplier. It is a structural ratio between Ukrainian inflation and the EA common factor in a stable peg period, when both series co-varied under an implicit common dollar anchor.
+- Re-estimating lambda on 2002-2007 reduces contamination by Ukraine-specific crisis shocks in coefficient calibration.
+- The floor rule avoids economically implausible large negative counterfactual inflation in years when the EA common factor is positive.
+- The upper cap is exogenous to Ukraine actual inflation and is activated only in high-EA-inflation episodes, preserving counterfactual independence while keeping crisis plausibility.
+- Choosing a cap multiple of 3.0 is a conservative convergence assumption consistent with inflation ratios observed in catch-up episodes, while avoiding implausible 5x amplification in shock years.
+- Policy rates are not used as direct regressors in the baseline final counterfactual equation.

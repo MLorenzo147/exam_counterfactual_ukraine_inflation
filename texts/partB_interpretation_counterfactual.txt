@@ -1,0 +1,107 @@
+Part B - Counterfactual Interpretation Across Three Specifications
+
+Files used for interpretation
+- SVAR extended specification (main):
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_svar_demand_swap_extended.png
+  - outputs_counterfactual/partB_diagnostics_svar_demand_swap_extended.txt
+- Baseline factor robustness:
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_baseline.png
+  - outputs_counterfactual/partB_diagnostics_baseline.txt
+- Factor with policy-spread robustness:
+  - outputs_counterfactual/partB_actual_vs_counterfactual_inflation_policy_spread.png
+  - outputs_counterfactual/partB_diagnostics_policy_spread.txt
+
+1) SVAR extended diagnostic (main specification)
+
+Method
+- Recursive SVAR identification (Cholesky) with policy-demand shock replacement between UA and EA policy blocks.
+- UA block: [NBU policy rate, UA inflation], EA block: [ECB policy rate, EA common inflation factor].
+- Extended controls are included explicitly via pre-SVAR residualization: GDP growth, industrial production (EU and UA), and FX (UAH/USD, UAH/EUR).
+- Bayoumi-Eichengreen (1993) logic is followed: real-activity controls are used to separate asymmetric supply disturbances from policy-demand shocks before monetary replacement.
+- Counterfactual rule: replacement of the UA structural policy shock with the ECB structural policy shock.
+- No ad hoc floor/cap constraints are used in this mode.
+
+Key diagnostics
+- BIC lag order: 2 (UA) and 1 (EA).
+- Replaced shocks: 244 months (2005-03 to 2025-06).
+- Controls used: GDP_GROWTH_ANNUAL_PCT, IP_UE_YOY, IP_UA_YOY, FX_UAH_USD_YOY, FX_UAH_EUR_YOY.
+- SVAR usable rows after controls merge: 246.
+- RMSE(actual, counterfactual): 8.132 pp.
+- Correlation(actual, counterfactual): 0.755.
+- Mean gap pre-2016: -2.532 pp.
+- Mean gap post-2016: 2.733 pp.
+- Gap standard deviation: 6.149 pp (pre-2016) and 9.225 pp (post-2016).
+
+Interpretation
+- The SVAR counterfactual remains the central identification strategy because the monetary-policy-demand channel is changed while crisis-driven supply disturbances are preserved.
+- Relative to factor models, this avoids mechanical convergence to average EA inflation in war/energy episodes.
+- The pre/post credibility-gap pattern is mixed in this structural run because mean gaps change sign across subperiods.
+
+2) Baseline factor diagnostic (robustness)
+
+Method
+- Ciccarelli-Mojon style equation: pi_cf(t) = lambda_hat * F_EA(t).
+- Lambda calibration window: 2002-2007.
+- Plausibility rules: floor when F_EA > 0 and cap when F_EA > 5 with kappa = 3.
+
+Key diagnostics
+- lambda_hat: 5.1803.
+- Calibration sample: 36 observations.
+- Raw min/max: -3.485% / 55.570%.
+- Final min/max: -3.485% / 32.182%.
+- Floor applied: 0 months.
+- Cap applied: 17 months (6.7% of the sample).
+- Mean gap pre-2016: 5.172 pp.
+- Mean gap post-2016: 0.694 pp.
+- Gap standard deviation: 16.141 pp (pre-2016) and 7.746 pp (post-2016).
+
+Interpretation
+- The expected directional credibility pattern appears in this robustness check: larger positive gaps before 2016 and smaller positive gaps afterward.
+- Tail behavior is strongly affected by the cap in high-inflation episodes.
+- Identification remains reduced-form and less structural than SVAR.
+
+3) Factor with policy-spread diagnostic (robustness)
+
+Method
+- Same factor structure with estimation control beta_hat * (i_NBU - i_ECB).
+- Under euro-membership assumptions, the spread is set to zero in the final counterfactual path.
+- The same floor/cap plausibility rules are retained.
+
+Key diagnostics
+- lambda_hat: 4.3967.
+- beta_hat (policy spread): 0.3003.
+- Calibration sample: 36 observations.
+- Raw min/max: -2.958% / 47.165%.
+- Final min/max: -2.958% / 32.182%.
+- Floor applied: 0 months.
+- Cap applied: 17 months (6.7% of the sample).
+- Mean gap pre-2016: 6.521 pp.
+- Mean gap post-2016: 1.777 pp.
+- Gap standard deviation: 15.622 pp (pre-2016) and 7.330 pp (post-2016).
+
+Interpretation
+- Adding the spread control reduces lambda (5.18 to 4.40), making the factor mapping less mechanical.
+- Average gaps remain larger than in the baseline factor run.
+- This specification is mainly a calibration-sensitivity check.
+
+4) Joint interpretation of all three results
+
+Common findings
+- Extreme inflation episodes are the hardest to match in every specification.
+- Stress years (2008-2009, 2014-2015, 2022) drive most divergence between actual and counterfactual inflation.
+- Consistent with Part A, the treatment effect of euro membership is theoretically weaker in strict-peg periods and stronger when exchange-rate adjustment mattered most.
+
+Cross-method pattern
+- The two factor models show a clear decline in positive gaps after 2016.
+- The SVAR-extended run shows a sign reversal (-2.532 pp pre-2016, +2.733 pp post-2016), so the pre/post narrative is not identical across identification strategies.
+
+Key differences
+- SVAR: structural identification, shock-based interpretation, no ad hoc capping/flooring.
+- Baseline factor: transparent comovement mapping, but sensitive to plausibility bounds.
+- Factor with policy spread: lower lambda and stronger calibration dependence.
+- Economic reason for amplitude differences: SVAR preserves large idiosyncratic supply shocks (war, energy) while replacing only monetary-policy-demand shocks; factor models mechanically align inflation to EA comovement and therefore require explicit caps.
+
+Overall conclusion
+- The SVAR shock-replacement result is the main finding.
+- Baseline and policy-spread factor models provide useful robustness evidence.
+- The magnitude and sign of pre/post gaps depend on the identification strategy, while crisis-driven divergence is robust.

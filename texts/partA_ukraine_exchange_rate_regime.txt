@@ -1,0 +1,37 @@
+Part A
+Ukraine Exchange Rate Regimes and Monetary Sovereignty (2000-2025)
+
+Required summary table
+
+| Period | Approximate UAH/USD rate | De facto regime classification (IMF assessment) | Key events |
+|---|---|---|---|
+| 1. Post-1998 stabilization (2000-2008) | Around 5.0-5.1 | Conventional peg / narrow stabilised arrangement (IMF-style de facto: tightly managed with very low flexibility) | Post-crisis nominal anchor restored; intensive NBU FX intervention to keep near-fixed parity. |
+| 2. GFC and first large devaluation (2008-2009) | From about 5 to about 8 | Transition from peg to unstable managed arrangement (IMF de facto: regime break under stress, then partial restabilization) | Global financial crisis; reserve losses during defense; IMF Stand-By program. |
+| 3. Re-stabilized pre-war peg (2009-2014) | Around 8 | Stabilised arrangement close to conventional peg (IMF de facto: low flexibility, strong fear of floating) | Multi-year re-anchoring around 8; intervention-based stability with rising fragilities. |
+| 4. War shock and regime break (2014-2015) | Rapid depreciation toward about 25 (late 2015) | Managed float / other managed arrangement under crisis conditions (IMF de facto: post-peg disorder then managed transition) | Crimea annexation, Donbas war, inflation spike, capital controls, IMF-supported stabilization. |
+| 5. Inflation-targeting transition (2015-2021) | Broadly flexible, roughly 24-28 corridor with fluctuations | Floating with inflation targeting and intervention smoothing (IMF de facto: managed float, not a peg) | NBU institutional strengthening; policy-rate-centered framework; disinflation and credibility gains. |
+| 6. Full-scale invasion wartime peg (2022-2023) | 29.25 then 36.57 (from July 2022) | Hard wartime stabilised arrangement (IMF de facto: re-peg with strict controls) | Full-scale invasion; emergency re-peg; FX controls; high policy rate to stabilize expectations. |
+| 7. Return to managed flexibility (2023-2025) | Around high-30s to low-40s with intervention-managed variation | Managed float / crawl-like managed flexibility (IMF de facto: no hard peg, but active intervention) | October 2023 exit from hard peg; phased liberalization; gradual normalization under wartime risk. |
+
+Assessment of IMF de facto classification (explicit)
+- The IMF de facto logic is broadly confirmed: Ukraine alternates between stabilised/peg-like regimes and managed-float regimes.
+- For 2000-2008 and 2009-2014, the most accurate assessment is peg-like in practice (very narrow variation), even when official communication allowed some flexibility.
+- For 2015-2021 and since late 2023, the best label is managed float with inflation-targeting orientation: exchange-rate flexibility exists, but intervention remains structurally important.
+- 2014-2015 and 2022-2023 are crisis exceptions where the de facto regime is dominated by emergency constraints rather than normal policy design.
+
+Monetary-sovereignty synthesis for Part A
+Monetary sovereignty is genuine mainly in flexible inflation-targeting phases (2015-2021 and, with wartime limits, since late 2023), when the policy rate can react primarily to domestic inflation and output conditions. Sovereignty is de facto constrained in peg-centered phases (2000-2014 and 2022-2023), because exchange-rate defense dominates the reaction function and limits autonomous monetary stabilization under the impossible-trinity constraint. For the Part B treatment definition, this implies a time-varying euro-membership effect: relatively small in strict-peg episodes and much larger in devaluation and post-peg transition episodes.
+
+Sources
+http://www.ier.com.ua/files/publications/Policy_papers/German_advisory_group/2006/V10_eng.pdf
+https://wiiw.ac.at/ukraine-in-the-midst-of-economic-meltdown-dlp-609.pdf
+https://www.imf.org/external/pubs/ft/scr/2014/cr14106.pdf
+https://www.imf.org/external/pubs/ft/scr/2016/cr16320.pdf
+https://ekmair.ukma.edu.ua/server/api/core/bitstreams/50150a7e-6c76-4813-9409-21a518834fd3/content
+https://voxukraine.org/en/a-decade-of-inflation-targeting-in-ukraine-lessons-for-a-new-era-of-uncertainty
+https://bank.gov.ua/en/monetary/about/targets/target-k
+https://www.bis.org/review/r260218k.pdf
+https://ipr.blogs.ie.edu/wp-content/uploads/sites/574/2024/09/Svetlana-Serheieva.pdf
+https://bank.gov.ua/admin_uploads/article/IR_2025-Q4_en.pdf?v=14
+https://www.imf.org/-/media/files/publications/cr/2026/english/1ukrea2026001-source-pdf.pdf
+
